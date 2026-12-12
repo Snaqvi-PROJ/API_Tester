@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>Request Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Request Lab home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Request<span class="brand-light">Lab</span></span>
+      </a>
+      <span class="local-note">Requests run from your browser</span>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar" aria-label="Saved requests">
+        <div class="sidebar-heading">
+          <div>
+            <p class="eyebrow">WORKSPACE</p>
+            <h1>My requests</h1>
+          </div>
+          <button class="icon-button" id="new-request" type="button" aria-label="New request" title="New request">+</button>
+        </div>
+        <p class="sidebar-help">Saved in this browser only.</p>
+        <form class="save-form" id="save-form">
+          <label for="request-name">Save current request</label>
+          <div class="save-row">
+            <input id="request-name" name="request-name" placeholder="Request name" maxlength="60" required>
+            <button class="button button-small" type="submit">Save</button>
+          </div>
+        </form>
+        <ul class="saved-list" id="saved-list"></ul>
+        <p class="sidebar-foot">Your saved requests stay on this device.</p>
+      </aside>
+
+      <section class="main-panel" aria-label="API request workbench">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">API WORKBENCH</p>
+            <h2>Make a request</h2>
+          </div>
+          <button class="text-button" id="clear-request" type="button">Clear</button>
+        </div>
+
+        <div class="request-bar">
+          <label class="sr-only" for="method">HTTP method</label>
+          <select id="method" aria-label="HTTP method">
+            <option>GET</option>
+            <option>POST</option>
+            <option>PUT</option>
+            <option>PATCH</option>
+            <option>DELETE</option>
+            <option>HEAD</option>
+            <option>OPTIONS</option>
+          </select>
+          <label class="sr-only" for="url">Request URL</label>
+          <input id="url" type="url" inputmode="url" placeholder="https://api.example.com/v1/resource" autocomplete="url" spellcheck="false">
+          <button class="button send-button" id="send-request" type="button">
+            <span aria-hidden="true">➤</span> Send
+          </button>
+        </div>
+
+        <div class="request-config">
+          <section class="config-section">
+            <div class="section-heading">
+              <div>
+                <h3>Query parameters</h3>
+                <p>Added to the request URL</p>
+              </div>
+              <button class="text-button add-row" data-list="params" type="button">+ Add</button>
+            </div>
+            <div class="key-value-list" id="params-list" aria-label="Query parameters"></div>
+          </section>
+
+          <section class="config-section">
+            <div class="section-heading">
+              <div>
+                <h3>Headers</h3>
+                <p>Custom HTTP request headers</p>
+              </div>
+              <button class="text-button add-row" data-list="headers" type="button">+ Add</button>
+            </div>
+            <div class="key-value-list" id="headers-list" aria-label="Request headers"></div>
+          </section>
+
+          <section class="config-section body-section">
+            <div class="section-heading">
+              <div>
+                <h3>Request body</h3>
+                <p>Raw text, JSON, XML, or form data</p>
+              </div>
+              <span class="body-hint" id="body-hint">Not used with GET or HEAD</span>
+            </div>
+            <label class="sr-only" for="body">Request body</label>
+            <textarea id="body" rows="7" spellcheck="false" placeholder='{"example": true}'></textarea>
+          </section>
+        </div>
+
+        <section class="response-section" aria-label="Response">
+          <div class="response-heading">
+            <div>
+              <p class="eyebrow">RESULT</p>
+              <h3>Response</h3>
+            </div>
+            <div class="response-meta" id="response-meta" aria-live="polite">Ready when you are</div>
+          </div>
+          <div class="response-tabs" role="tablist" aria-label="Response view">
+            <button class="response-tab active" id="body-tab" type="button" role="tab" aria-selected="true">Body</button>
+            <button class="response-tab" id="response-headers-tab" type="button" role="tab" aria-selected="false">Headers</button>
+            <button class="text-button copy-button" id="copy-response" type="button" disabled>Copy body</button>
+          </div>
+          <div class="response-content">
+            <pre id="response-body" class="response-body" role="tabpanel" aria-labelledby="body-tab">Response content will appear here.</pre>
+            <div id="response-headers" class="response-headers hidden" role="tabpanel" aria-labelledby="response-headers-tab"></div>
+          </div>
+          <p class="cors-notice">Browser security applies: the API must allow cross-origin requests (CORS). Do not send secrets to services you do not trust.</p>
+        </section>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>
